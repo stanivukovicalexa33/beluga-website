@@ -1,0 +1,10 @@
+<IfModule mod_headers.c>
+Header set X-Robots-Tag "noindex, nofollow, noarchive"
+Header set Referrer-Policy "no-referrer"
+Header set X-Content-Type-Options "nosniff"
+<FilesMatch "\.(webp|png|svg|woff2|mp4)$">
+Header set Cache-Control "public, max-age=604800"
+</FilesMatch>
+</IfModule>
+AddType image/webp .webp
+AddType font/woff2 .woff2
