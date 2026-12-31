@@ -23,7 +23,7 @@ var delay=150,G=null;if(seen()){gate.hidden=true}else{delay=-1;lock(true);G={cv:
  G.pusti=function(){G.dosta=1;acts.forEach(function(A){if(A.near)A.load()})};
  G.uzmi=function(i){var x=G.img[i];if(!x||G.bm[i])return;if(!BM){G.bm[i]=x;return}G.bm[i]=1;createImageBitmap(x).then(function(b){if(gate.hidden){b.close();return}G.bm[i]=b},function(){delete G.bm[i]})};
  G.blizu=function(i){for(var k=0;k<6;k++){if(G.img[i-k])return i-k;if(k&&k<3&&G.img[i+k])return i+k}return-1};
- G.kraj=function(){gate.hidden=true;for(var k in G.bm)if(G.bm[k].close)G.bm[k].close();G.bm={};G.img=[];G.cv.width=G.cv.height=1;main.focus({preventScroll:true});setTimeout(function(){root.classList.remove('ulaz')},1500)};
+ G.kraj=function(){gate.hidden=true;bezVrata();for(var k in G.bm)if(G.bm[k].close)G.bm[k].close();G.bm={};G.img=[];G.cv.width=G.cv.height=1;main.focus({preventScroll:true});setTimeout(function(){root.classList.remove('ulaz')},1500)};
  /* 30 pictures a second; if one is late the nearest earlier one stays, the doors never jump back */
  G.korak=function(now){if(!G.t0)G.t0=now;var i=Math.floor((now-G.t0)*.030),c=G.ctx,j=-1,e;if(i>=G.N){G.kraj();return}
   for(e=0;e<9;e++){var u=G.blizu(i+e);if(u>=0)G.uzmi(u)}for(e in G.bm){e=+e;if(G.bm[e]!==1&&e<=i+1&&e>j)j=e}for(e in G.bm)if(+e<j&&G.bm[e]!==1){if(G.bm[e].close)G.bm[e].close();delete G.bm[e]}
@@ -69,7 +69,7 @@ Act.prototype.layout=function(){var A=this,W=A.stage.clientWidth,H=A.stage.clien
  else{fw=1600;fh=900;s=Math.min(Math.max(W/fw,H/fh),H/(.87*fh),W/(.86*fw));x=(W-fw*s)*(W<fw*s?.62:.5);y=(H-fh*s)/2}
  /* the film: tilt the view so that the health warning never covers the hands */
  A.nagib=!V.por&&A.n==='v'?-Math.max(0,y+fh*s-.9*S):0;
- A.g={s:s,x:x,y:y,w:fw*s,h:fh*s,W:W,H:H};A.stage.classList.toggle('kratka',V.por&&y+fh*s<H-1);A.stage.style.setProperty('--pd',Math.floor(y+fh*s)+'px');A.stage.style.setProperty('--dno',Math.round(V.por?(A.n==='v'?Math.min(d0-.024*S,.87*S-(W<700?152:210)):d0):y+.592*fh*s)+'px');var k=V.por?Math.min(dpr(),Math.max(1,1/s),2):Math.min(dpr(),2,Math.max(1,Math.sqrt(8.4e6/(W*H))));A.k=k;A.cv.width=Math.round(W*k);A.cv.height=Math.round(H*k);A.last=A.lj=-1;A.M=V.por&&AV&&!spor?2:1;A.T=(A.N-1)*A.M+1;A.tp=parseFloat(getComputedStyle(A.tags.length?A.tags[0].el.firstElementChild:A.el).paddingLeft)||24;
+ A.g={s:s,x:x,y:y,w:fw*s,h:fh*s,W:W,H:H};A.stage.classList.toggle('kratka',V.por&&y+fh*s<H-1);A.stage.style.setProperty('--pd',Math.floor(y+fh*s)+'px');A.stage.style.setProperty('--dno',Math.round(V.por?(A.n==='v'?Math.min(d0-.024*S,.87*S-(W<700?152:210)):d0):y+.592*fh*s)+'px');var k=V.por?Math.min(dpr(),Math.max(1,1/s),2):Math.min(dpr(),2,Math.max(1,Math.sqrt(8.4e6/(W*H))));A.k=k;var kw=Math.round(W*k),kh=Math.round(H*k);if(A.cv.width!==kw||A.cv.height!==kh){A.cv.width=kw;A.cv.height=kh}A.last=A.lj=-1;A.M=V.por&&AV&&!spor?2:1;A.T=(A.N-1)*A.M+1;A.tp=parseFloat(getComputedStyle(A.tags.length?A.tags[0].el.firstElementChild:A.el).paddingLeft)||24;
  if(A.vid){A.vid.style.width=A.g.w+'px';A.vid.style.height=A.g.h+'px';A.vid.style.transform='translate('+x+'px,'+y+'px)';A.gap=A.g.w<W-1||A.g.h<H-1}
  A.spoj();A.mera();A.windows();A.lin=-1;A.tok();
  A.tags.forEach(function(t){var f=t.el.getAttribute(V.por?'data-m':'data-d').split(',').map(Number);if(f[2]>1||(!V.por&&t.el.classList.contains('red'))){t.el.style.transform='translate('+(f[2]===2?0:x+f[0]*fw*s)+'px,'+(y+f[1]*fh*s)+'px)';t.x=x+f[0]*fw*s;t.y=y+f[1]*fh*s;return}t.el.classList.toggle('levo',f[2]===1);var tx=V.por?(f[2]===1?x+.42*fw*s-Math.max(20,W*.05):x+.58*fw*s+Math.max(20,W*.05)):x+f[0]*fw*s;t.x=tx;t.y=Math.max(V.por?0:H<500?76:98,y+f[1]*fh*s);t.el.style.transform='translate('+tx+'px,'+t.y+'px)'});
@@ -122,7 +122,7 @@ Act.prototype.draw=function(p){var A=this,i,j,j2=-1,u=0,mek=V.por&&BM;
 Act.prototype.text=function(p){var A=this,H=V.h/A.len,mk=V.por?A.tin:1;
  var sen=0;A.beats.forEach(function(b){var f=V.por?Math.min(.11*H,(b.b-b.a)/4):Math.min(.34*H,(b.b-b.a)/3),i=b.a<=0?1:ss(p,b.a,b.a+f),o=b.b>=1?1:1-ss(p,b.b-f*.7,b.b),k=Math.round((b.a<=0?A.intro:i)*o*mk*100)/100,on=k>.01;if(on!==b.on){b.on=on;b.el.classList.toggle('vidi',on)}if(k!==b.k){b.k=k;b.el.style.setProperty('--k',k)}if(k>sen)sen=k});
  A.tags.forEach(function(t){if(p>t.a&&p<t.b&&!t.el.classList.contains('red'))sen=V.por?1:Math.max(sen,.6)});sen=Math.round(Math.min(1,sen*1.7)*50)/50;if(sen!==A.sen){A.sen=sen;A.stage.style.setProperty('--sen',sen)}
- A.tags.forEach(function(t){var on=p>t.a&&p<t.b&&mk>.3;if(on!==t.on){t.on=on;t.el.classList.toggle('vidi',on);if(t.g)t.g.classList.toggle('vidi',on)}});
+ A.tags.forEach(function(t){var on=p>t.a&&p<t.b&&mk>.3;if(on!==t.on){t.on=on;t.el.classList.toggle('vidi',on);if(t.g){t.g.classList.toggle('vidi',on);/* the pointer is drawn anew the moment its label appears or moves */if(on&&A.lin>=0)A.vodi(A.lin/A.M)}}});
  if(A.n==='1'){var h=p<.03;if(h!==A.h0){A.h0=h;$('.hint',A.el).style.opacity=h?1:0}}
  var hp={'1':.30,'3':.27,f:.555,v:.4625}[A.n];if(hp){var cut=p>hp;if(A.cut===false&&cut&&A.near&&A.dir>0&&navigator.vibrate&&(!navigator.userActivation||navigator.userActivation.hasBeenActive))navigator.vibrate(10);A.cut=cut}};
 Act.prototype.idle=function(p){var A=this,v=A.vid;if(!v)return;var on=p<.012&&!A.gap&&A.on&&!d.hidden;if(on&&!A.vsrc){A.vsrc=true;v.src=klip('pocetak')}
@@ -177,6 +177,44 @@ if(w.matchMedia('(hover: none)').matches)w.addEventListener('load',function(){se
 var tio=new IntersectionObserver(function(es){es.forEach(function(e){e.target.classList.toggle('stoj',!e.isIntersecting)})});$$('.trk').forEach(function(e){tio.observe(e)});
 var gl=$$('.odeljak,.podnozje'),hio=new IntersectionObserver(function(es){es.forEach(function(e){e.target._g=e.isIntersecting});hs=gl.some(function(e){return e._g});zaglavlje()},{rootMargin:'0px 0px -90% 0px'});gl.forEach(function(e){hio.observe(e)});
 var ow=V.w,oh=V.s;w.addEventListener('resize',function(){measure();if(V.w===ow&&Math.abs(V.s-oh)<2){acts.forEach(function(A){A.mera()});kick();return}ow=V.w;oh=V.s;ziv.forEach(live);if(!mq.matches)acts.forEach(function(A){A.layout()});kick()});
+/* ---- another language without loading the page again: the picture, the place on the page and the film stay, only the words change ---- */
+var zast=$$('.jez a'),jDoc={},jBr=0,cist=function(u){return u.split(/[?#]/)[0].replace(/index\.html$/,'')};
+/* addresses are fixed at the start, because the address of the page changes with the language */
+if(location.protocol!=='file:'){B.put=new URL(B.put,location.href).href;zast.concat($$('link[rel~=icon],link[rel=apple-touch-icon]')).forEach(function(a){a.href=a.href});$$('.pod source').forEach(function(s){s.srcset=new URL(s.getAttribute('srcset'),location.href).href});$$('.pod img').forEach(function(i){i.src=i.src})}
+function strana(u){return jDoc[u]||(jDoc[u]=fetch(u).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){return new DOMParser().parseFromString(t,'text/html')}).catch(function(x){delete jDoc[u];throw x}))}
+/* walks through both pages side by side and writes down every word that is different; pages that are not built alike are opened the ordinary way */
+function razlike(o,n,P){if(o.tagName!==n.tagName)throw 0;['aria-label','alt','title','data-dan','data-mesec'].forEach(function(a){var q=n.getAttribute(a);if(q!==null&&q!==o.getAttribute(a))P.push([o,q,a])});if(o.tagName==='svg')return;
+ if(o.classList.contains('note2')&&n.getAttribute('style')!==o.getAttribute('style'))P.push([o,n.getAttribute('style'),'style']);
+ if(o.classList.contains('tok')){razlike($('small',o),$('small',n),P);return}if(o.tagName==='PICTURE'){razlike($('img',o),$('img',n),P);return}
+ var a=[].filter.call(o.children,function(c){return!c.classList.contains('vode')}),b=n.children,i,t=[].some.call(n.childNodes,function(c){return c.nodeType===3&&c.data.trim()});
+ if(t||a.length!==b.length){if(!t&&/^(MAIN|SECTION|DIV|DL|HEADER|NAV|FOOTER)$/.test(o.tagName))throw 0;if(o.innerHTML!==n.innerHTML)P.push([o,n.innerHTML]);return}for(i=0;i<a.length;i++)razlike(a[i],b[i],P)}
+function vidiSe(e){var r=e.getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<w.innerHeight}
+/* the place on the page: the same moment of a scene, or the same spot of a section */
+function mesto(){var s=$$('main>section').concat(foot),e=s[0],H=w.innerHeight;s.forEach(function(q){if(q.getBoundingClientRect().top<=H*.5)e=q});var A=mq.matches?null:e._a,r=e.getBoundingClientRect(),y=w.scrollY;
+ if(A){var z=y-A.y0-A.ul;if(z>=0&&z<=A.len){var p=z/A.len;return function(){return A.na(p)}}}
+ var g=r.top>-1,v=g?r.top:r.bottom;return function(){var q=e.getBoundingClientRect();return w.scrollY+(g?q.top:q.bottom)-v}}
+/* the picture of the entry doors is not needed any more once they are open */
+function bezVrata(){var v=$('.vrata picture');if(v&&gate.hidden)v.remove()}
+function prevedi(P,N,a){var mir=mq.matches,gde=mesto(),st=[],sl=[],nov=P.map(function(q){return q[0]});
+ if(!mir){acts.forEach(function(A){if(!A.on||!A.g||!vidiSe(A.stage))return;var c=A.cv.cloneNode(),x=c.getContext('2d'),g=A.g;x.drawImage(A.cv,0,0);if(A.vid&&A.vid.classList.contains('ide')){x.setTransform(A.k,0,0,A.k,0,0);x.drawImage(A.vid,g.x,g.y,g.w,g.h)}sl.push([A,c,g])});
+  $$('.takt.vidi>*,.takt.vidi h1>*,.sloj.vidi>*').forEach(function(e){if(nov.indexOf(e)<0&&vidiSe(e))st.push([e,e.getBoundingClientRect().top])})}
+ P.forEach(function(q){if(q[2])q[0].setAttribute(q[2],q[1]);else q[0].innerHTML=q[1]});
+ root.lang=N.documentElement.lang;d.title=N.title;['meta[name=description]','meta[property="og:title"]','meta[property="og:description"]'].forEach(function(s){$(s).content=$(s,N).content});
+bezVrata();if(cist(location.href)!==cist(a.href))history.replaceState(null,'',cist(a.href));
+ if(!mir)acts.forEach(function(A){A.ts=undefined;A.layout()});
+ w.scrollTo(0,Math.round(gde()));Y=-1;
+ /* where the longer text of a language needs more room, the old picture melts into the new one and the words that stay glide to their place */
+ sl.forEach(function(q){var A=q[0],c=q[1],g=q[2],h=A.g;if(Math.abs(g.s-h.s)<.001&&Math.abs(g.y-h.y)<1||!c.animate)return;c.setAttribute('aria-hidden','true');A.stage.insertBefore(c,(A.vid||A.cv).nextSibling);c.animate({opacity:[1,0]},{duration:320,easing:'ease-out'}).onfinish=function(){c.remove()};var l=$('.vode',A.el);if(l)l.animate({opacity:[0,1]},{duration:320})});
+ st.forEach(function(q){var y=q[1]-q[0].getBoundingClientRect().top;if(Math.abs(y)>1&&q[0].animate)q[0].animate({translate:['0 '+y+'px','0 0']},{duration:320,easing:'cubic-bezier(.22,.8,.3,1)'})});
+ $$('.jz').forEach(function(e){e.classList.remove('jz');e.classList.add('ju')});clearTimeout(jDoc.t);jDoc.t=setTimeout(function(){$$('.ju').forEach(function(e){e.classList.remove('ju')})},420);kick()}
+function jezik(a){var br=++jBr,idi=function(){location.href=a.href},rok=setTimeout(idi,4000);zast.forEach(function(z){if(z===a)z.setAttribute('aria-current','page');else z.removeAttribute('aria-current')});
+ strana(a.href).then(function(N){clearTimeout(rok);if(br!==jBr)return;var P=[];['.preskoci','.glava','main','.podnozje'].forEach(function(s){razlike($(s),$(s,N),P)});P.forEach(function(q){if(!q[2]&&vidiSe(q[0]))q[0].classList.add('jz')});
+  setTimeout(function(){if(br===jBr)try{prevedi(P,N,a)}catch(x){idi()}},mq.matches?0:120)}).catch(function(){clearTimeout(rok);if(br===jBr)idi()})}
+if(location.protocol!=='file:'&&w.fetch&&w.DOMParser&&history.replaceState){zast.forEach(function(a){['pointerenter','touchstart','focus'].forEach(function(s){a.addEventListener(s,function(){if(!a.hasAttribute('aria-current'))strana(a.href).catch(function(){})},{passive:true})});
+  a.addEventListener('click',function(e){if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();if(!a.hasAttribute('aria-current'))jezik(a)})});
+ w.addEventListener('popstate',function(){zast.forEach(function(a){if(cist(a.href)===cist(location.href)&&!a.hasAttribute('aria-current'))jezik(a)})});
+ /* the other two languages are small (about 10 KB each), they are ready before the finger gets to the flag */
+ if(!spor)w.addEventListener('load',function(){setTimeout(function(){zast.forEach(function(a){if(!a.hasAttribute('aria-current'))strana(a.href).catch(function(){})})},2200)})}
 d.addEventListener('visibilitychange',function(){ziv.forEach(live);acts.forEach(function(A){if(d.hidden&&A.vid)A.vid.pause()});kick()});
 (mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(function(){measure();calm()});
 })();

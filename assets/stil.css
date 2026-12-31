@@ -108,6 +108,8 @@ h2,.velika{font-weight:300;font-size:clamp(34px,5.2vw,84px);line-height:1.04;let
 /* the uncut strip runs from left to right without end */
 .trk{--vis:clamp(74px,9vw,132px);--kor:calc(var(--vis)*1.470588);overflow:hidden;height:var(--vis)}
 .trk i{display:block;height:100%;width:calc(100% + var(--kor));margin-left:calc(-1*var(--kor));background:url(slike/traka.webp) 0 0/var(--kor) 100% repeat-x;animation:putuje 7s linear infinite;will-change:transform}@keyframes putuje{to{transform:translate3d(var(--kor),0,0)}}
+/* change of language: only the words that are different fade out and in */
+@media(prefers-reduced-motion:no-preference){.jz.jz.jz.jz{opacity:0!important;transition:opacity .11s linear 0s!important}.ju.ju.ju.ju{transition:opacity .26s linear 0s!important}}
 /* reveal */
 .js .ul{opacity:0;transform:translateY(30px);transition:opacity .9s var(--izlaz),transform 1.1s var(--izlaz)}.js .in .ul,.js .ul.in{opacity:1;transform:none}.js .in .ul:nth-child(2){transition-delay:.09s}.js .in .ul:nth-child(3){transition-delay:.18s}.js .in .ul:nth-child(4){transition-delay:.27s}
 /* age gate: two lacquered doors with the crest on the seam, they swing open on yes */
