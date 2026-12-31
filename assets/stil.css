@@ -24,9 +24,9 @@ h2,.velika{font-weight:300;font-size:clamp(34px,5.2vw,84px);line-height:1.04;let
 .zas::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 50%,transparent 58%,rgba(5,4,9,.5));box-shadow:inset 0 0 0 1px rgba(255,226,160,.42)}
 .zas::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--zlato);opacity:0;transform:scale(.8);transition:opacity .25s,transform .35s var(--izlaz)}
 .jez a[aria-current] .zas{opacity:1}.jez a[aria-current] .zas::after{opacity:1;transform:none}.jez a:active .zas{transform:scale(.9)}
-/* the telephone: an ivory handset with gold rings on navy enamel, the same family as the crest on the other side. Every few seconds it rings: the handset trembles and two gold waves light up one after the other */
-.glava .kon{min-width:46px}.tel{position:relative;display:block;width:46px;height:46px;transition:transform .35s var(--izlaz)}.glava .tel img,.tel svg{position:absolute;inset:0;width:100%;height:100%;display:block}
-.tel .slu{transform-origin:46% 54%;animation:zvoni 6.4s linear infinite}.tel path{fill:none;stroke:#ffd77c;stroke-width:25;stroke-linecap:round;opacity:.5;animation:talas 6.4s linear infinite}.tel path+path{animation-name:talas2}
+/* the telephone: a gold handset on navy enamel, the same family as the crest on the other side. Every few seconds it rings: the handset trembles and two gold waves light up */
+.glava .kon{min-width:46px}.tel{position:relative;display:block;width:44px;height:44px;transition:transform .35s var(--izlaz)}.tel svg{position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible}
+.tel .slu{transform-box:fill-box;transform-origin:50% 50%;animation:zvoni 6.4s linear infinite}.tel .tal path{animation:talas 6.4s linear infinite}.tel .tal path+path{animation-name:talas2}
 @keyframes zvoni{0%,3%,22%,100%{transform:none}4.2%{transform:rotate(-9deg)}5.8%{transform:rotate(8deg)}7.4%{transform:rotate(-8deg)}9%{transform:rotate(6deg)}10.600%{transform:none}13%{transform:none}14.200%{transform:rotate(-8deg)}15.800%{transform:rotate(7deg)}17.400%{transform:rotate(-5deg)}19%{transform:rotate(3deg)}}
 @keyframes talas{0%,3%,24%,100%{opacity:.5}5%,8%{opacity:1}11%{opacity:.25}15%,18%{opacity:1}21%{opacity:.4}}
 @keyframes talas2{0%,3%{opacity:.5}4.500%{opacity:.1}8%,10%{opacity:1}13.500%{opacity:.1}18%,20%{opacity:1}26%,100%{opacity:.5}}
