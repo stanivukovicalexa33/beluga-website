@@ -16,10 +16,23 @@ h2,.velika{font-weight:300;font-size:clamp(34px,5.2vw,84px);line-height:1.04;let
 /* header */
 .glava{position:fixed;inset:0 0 auto;z-index:30;display:flex;align-items:center;justify-content:space-between;padding:14px var(--pad);pointer-events:none;transition:color .3s}
 .glava::before,.glava::after{content:"";position:absolute;inset:0 0 -34px;z-index:-1;pointer-events:none;background:linear-gradient(rgba(5,4,8,.92),rgba(5,4,8,.66) 52%,transparent);transition:opacity .3s}.glava::after{opacity:0;background:linear-gradient(#070508 62%,rgba(7,5,8,.72) 80%,transparent)}@media(max-aspect-ratio:1/1){.glava.cvrsta::after{opacity:1}}.glava>*{pointer-events:auto}.glava img{width:40px;height:40px}
-.glava nav{display:flex;align-items:center;gap:clamp(14px,2vw,30px);font-size:15px}
+.glava nav{display:flex;align-items:center;gap:clamp(12px,1.6vw,26px)}
 .glava a{text-decoration:none;display:inline-flex;align-items:center;min-height:44px;min-width:28px;justify-content:center}
-.jez{display:flex;gap:clamp(8px,1vw,16px)}.jez a{opacity:.8}.jez a[aria-current]{opacity:1;box-shadow:inset 0 -1px 0 0 transparent;text-decoration:underline;text-decoration-color:var(--zlato);text-underline-offset:6px;text-decoration-thickness:2px}
-@media(hover:hover){.jez a:hover{opacity:1}.glava .kon:hover{color:var(--zlato)}}
+.jez{display:flex;gap:clamp(4px,.5vw,8px)}.glava .jez a{min-width:38px}
+/* round flags: enamel badges with a thin gold edge, the chosen language stands in a gold ring */
+.zas{position:relative;display:block;width:27px;height:27px;border-radius:50%;transition:transform .35s var(--izlaz),opacity .25s;opacity:.72}.zas svg{display:block;width:100%;height:100%;border-radius:50%}
+.zas::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 34% 24%,rgba(255,255,255,.42),rgba(255,255,255,0) 46%),radial-gradient(circle at 50% 50%,transparent 58%,rgba(5,4,9,.5));box-shadow:inset 0 0 0 1px rgba(255,226,160,.42)}
+.zas::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:1.5px solid var(--zlato);opacity:0;transform:scale(.8);transition:opacity .25s,transform .35s var(--izlaz)}
+.jez a[aria-current] .zas{opacity:1}.jez a[aria-current] .zas::after{opacity:1;transform:none}.jez a:active .zas{transform:scale(.9)}
+/* the telephone: a medallion of the same size as the crest on the other side. Every few seconds it rings: the receiver hops, the dial turns back, two gold waves leave */
+.glava .kon{min-width:44px}.tel{position:relative;display:block;width:40px;height:40px}.tel svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.tel i{position:absolute;inset:0;border-radius:50%;border:1.5px solid var(--zlato);opacity:0;animation:talas 6.4s linear infinite}.tel i+i{animation-delay:.34s}
+.tel .slu{transform-origin:50% 42%;animation:zvoni 6.4s linear infinite}.tel .bro{transform-origin:50% 65.6%;animation:broj 6.4s var(--meko) infinite}
+@keyframes zvoni{0%,3%,23%,100%{transform:none}4%{transform:translateY(-2px) rotate(-7deg)}6%{transform:translateY(-2.4px) rotate(7deg)}8%{transform:translateY(-2px) rotate(-6deg)}10%{transform:translateY(-1.6px) rotate(5deg)}12%{transform:none}14%{transform:translateY(-1.8px) rotate(-6deg)}16%{transform:translateY(-1.8px) rotate(5deg)}18%{transform:translateY(-1px) rotate(-3deg)}20%{transform:rotate(1.5deg)}}
+@keyframes broj{0%,26%{transform:none}38%{transform:rotate(150deg)}56%,100%{transform:rotate(0)}}
+@keyframes talas{0%,3%{opacity:0;transform:scale(.96)}5%{opacity:.85}17%,100%{opacity:0;transform:scale(1.5)}}
+.glava .kon:active .tel{transform:scale(.94)}.mirno .tel i,.mirno .tel svg{animation:none}
+@media(hover:hover){.jez a:hover .zas{opacity:1;transform:translateY(-1px) scale(1.06)}.glava .kon:hover .slu{animation-duration:1.6s}.glava .kon:hover i{animation-duration:1.6s}}
 /* pinned acts */
 .cin{position:relative;height:calc(var(--duz)*100vh);background:#050409}
 .bina{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden;overflow:clip}
@@ -114,13 +127,15 @@ h2,.velika{font-weight:300;font-size:clamp(34px,5.2vw,84px);line-height:1.04;let
 /* phone and portrait */
 @media(max-aspect-ratio:1/1){
  .cin{height:calc(var(--duz)*84vh)}
- /* phone: the scenes change in place, like a film. --tm is the scroll length of a scene, --x the zone in which two scenes melt into each other */
- html:not(.mirno) .cin{--ul:0px;--iz:0px;--x:46vh;background:none;height:calc(100vh + var(--ul) + var(--tm)*1vh + var(--iz))}
- html:not(.mirno) .cin.k-cin{--iz:var(--x)}html:not(.mirno) .cin.k-zav{--iz:100vh}
- html:not(.mirno) .cin+.cin{--ul:var(--x);margin-top:calc(-100vh - var(--x))}
- html:not(.mirno) .cin.k-zav+.odeljak,html:not(.mirno) .podnozje{margin-top:-100vh}
+ /* phone: one scene below another. A scene plays while it stands, then it leaves upwards with the finger and the next one comes right under it. --tm is the scroll length of a scene; the script sets how far the next one reaches into the empty foot of the previous one */
+ html:not(.mirno) .cin{background:none;height:calc(100vh + var(--tm)*1vh)}
+ html:not(.mirno) #pocetak{height:calc(200vh + var(--tm)*1vh)}html:not(.mirno) #pocetak+.odeljak{margin-top:-100vh}
+ html:not(.mirno) .cin+.cin,html:not(.mirno) .ruke,html:not(.mirno) .podnozje{margin-top:-14vh}
+ /* the seam: a soft shade in the colour of the scene above, it travels with the page */
+ html:not(.mirno) .cin+.cin::before{content:"";position:absolute;z-index:2;left:0;right:0;top:-6vh;height:32vh;pointer-events:none;background:linear-gradient(rgba(var(--pre),0),rgba(var(--pre),.7) 11%,rgb(var(--pre)) 18.75%,rgba(var(--pre),.66) 34%,rgba(var(--pre),.24) 62%,rgba(var(--pre),0))}
+ [data-cin=m]{--pre:36,24,18}[data-cin=f]{--pre:38,24,16}[data-cin=k]{--pre:28,20,14}[data-cin='3']{--pre:27,18,12}
  .podnozje{position:relative;z-index:1;min-height:100vh}
- .odeljak::before,.podnozje::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:27vh;pointer-events:none;background:linear-gradient(transparent,rgba(11,8,9,.5) 50%,#0b0809)}.podnozje::before{background:linear-gradient(transparent,rgba(5,4,9,.55) 50%,#050409)}.mirno .odeljak::before,.mirno .podnozje::before{display:none}
+ .odeljak::before,.podnozje::before{content:"";position:absolute;left:0;right:0;bottom:calc(100% - 1px);height:27vh;pointer-events:none;background:linear-gradient(transparent,rgba(11,8,9,.5) 50%,#0b0809)}.podnozje::before{background:linear-gradient(transparent,rgba(5,4,9,.55) 50%,#050409)}.mirno .odeljak::before,.mirno .podnozje::before{display:none}html:not(.mirno) .ruke::before,html:not(.mirno) .podnozje::before{height:7vh}
  .bina.kratka::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(transparent calc(var(--pd) - 21vh),rgba(var(--ton,5,4,8),.8) calc(var(--pd) - 7vh),rgb(var(--ton,5,4,8)) calc(var(--pd) - 1px),rgb(var(--ton2,5,4,8)) max(var(--pd),99svh))}
  html:not(.mirno) .odeljak{z-index:1}html:not(.mirno) .odeljak::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:30vh;pointer-events:none;background:linear-gradient(#0b0809,rgba(11,8,9,.62) 38%,rgba(11,8,9,.2) 72%,transparent)}
  .odeljak{padding-bottom:clamp(36px,7vh,72px)}.bina{background:#050409}.takt>*,.takt h1>*{transform:translateY(calc((1 - var(--v))*10px))}
@@ -170,4 +185,6 @@ h2,.velika{font-weight:300;font-size:clamp(34px,5.2vw,84px);line-height:1.04;let
 /* a blur behind the entry question costs a lot in Safari and is not seen through a 90 % solid panel */
 @media(hover:none){.pitanje{-webkit-backdrop-filter:none;backdrop-filter:none}}
 .trk.stoj i{animation-play-state:paused}
+/* the narrowest phones: the icons in the buttons keep their size */
+@media(max-width:350px){.dugme{padding-left:8px;padding-right:8px;gap:8px}.dugme svg{flex:none}}
 .cr{white-space:nowrap}.cr i{font-style:normal;margin:0 -.13em 0 -.1em}.c{font-style:normal;margin:0 -.08em}.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.natpis-t{position:relative;display:block}
