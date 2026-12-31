@@ -6,7 +6,7 @@ var clamp=function(v,a,b){return v<a?a:v>b?b:v},ss=function(p,a,b){var t=clamp((
 /* newer browsers get AVIF and AV1, which keep dark gradients clean; older ones get WebP and H.264 */
 var BM=!!(w.createImageBitmap&&w.fetch&&location.protocol!=='file:'),AV=null,AV1=!!d.createElement('video').canPlayType('video/mp4; codecs="av01.0.12M.10"'),spor=!!(navigator.connection&&(navigator.connection.saveData||/2g|3g/.test(navigator.connection.effectiveType||''))),dpr=function(){return w.devicePixelRatio||1};
 var kad=function(m,f){return B.put+'kadrovi/'+m+'/'+f+(B.v&&B.v[m]?'?v='+B.v[m]:'')};
-var klip=function(n){return B.put+'video/'+n+(V.por?'-m':'-d')+(AV1?'-av1':'')+'.mp4'};
+var klip=function(n){return B.put+'video/'+n+(V.por?'-m':'-d')+(AV1?'-av1':'')+'.mp4'+(B.v&&B.v.video?'?v='+B.v.video:'')};
 /* ---- age gate ---- */
 var gate=$('.kapija'),main=$('#sadrzaj'),head=$('.glava'),foot=$('.podnozje');
 function lock(on){[main,head,foot].forEach(function(e){if(e)e.inert=on});root.classList.toggle('zakljucano',on)}
