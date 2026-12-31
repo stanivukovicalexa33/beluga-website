@@ -186,7 +186,7 @@ function strana(u){return jDoc[u]||(jDoc[u]=fetch(u).then(function(r){if(!r.ok)t
 function razlike(o,n,P){if(o.tagName!==n.tagName)throw 0;['aria-label','alt','title','data-dan','data-mesec'].forEach(function(a){var q=n.getAttribute(a);if(q!==null&&q!==o.getAttribute(a))P.push([o,q,a])});if(o.tagName==='svg')return;
  if(o.classList.contains('note2')&&n.getAttribute('style')!==o.getAttribute('style'))P.push([o,n.getAttribute('style'),'style']);
  if(o.classList.contains('tok')){razlike($('small',o),$('small',n),P);return}if(o.tagName==='PICTURE'){razlike($('img',o),$('img',n),P);return}
- var a=[].filter.call(o.children,function(c){return!c.classList.contains('vode')}),b=n.children,i,t=[].some.call(n.childNodes,function(c){return c.nodeType===3&&c.data.trim()});
+ var a=[].filter.call(o.children,function(c){return!/\b(vode|kop)\b/.test(c.getAttribute('class'))}),b=n.children,i,t=[].some.call(n.childNodes,function(c){return c.nodeType===3&&c.data.trim()});
  if(t||a.length!==b.length){if(!t&&/^(MAIN|SECTION|DIV|DL|HEADER|NAV|FOOTER)$/.test(o.tagName))throw 0;if(o.innerHTML!==n.innerHTML)P.push([o,n.innerHTML]);return}for(i=0;i<a.length;i++)razlike(a[i],b[i],P)}
 function vidiSe(e){var r=e.getBoundingClientRect();return r.height>0&&r.bottom>0&&r.top<w.innerHeight}
 /* the place on the page: the same moment of a scene, or the same spot of a section */
@@ -195,7 +195,7 @@ function mesto(){var s=$$('main>section').concat(foot),e=s[0],H=w.innerHeight;s.
  var g=r.top>-1,v=g?r.top:r.bottom;return function(){var q=e.getBoundingClientRect();return w.scrollY+(g?q.top:q.bottom)-v}}
 /* the picture of the entry doors is not needed any more once they are open */
 function bezVrata(){var v=$('.vrata picture');if(v&&gate.hidden)v.remove()}
-function prevedi(P,N,a){var mir=mq.matches,gde=mesto(),st=[],sl=[],nov=P.map(function(q){return q[0]});
+function prevedi(P,N,a){$$('.kop').forEach(function(c){c.remove()});var mir=mq.matches,gde=mesto(),st=[],sl=[],nov=P.map(function(q){return q[0]});
  if(!mir){acts.forEach(function(A){if(!A.on||!A.g||!vidiSe(A.stage))return;var c=A.cv.cloneNode(),x=c.getContext('2d'),g=A.g;x.drawImage(A.cv,0,0);if(A.vid&&A.vid.classList.contains('ide')){x.setTransform(A.k,0,0,A.k,0,0);x.drawImage(A.vid,g.x,g.y,g.w,g.h)}sl.push([A,c,g])});
   $$('.takt.vidi>*,.takt.vidi h1>*,.sloj.vidi>*').forEach(function(e){if(nov.indexOf(e)<0&&vidiSe(e))st.push([e,e.getBoundingClientRect().top])})}
  P.forEach(function(q){if(q[2])q[0].setAttribute(q[2],q[1]);else q[0].innerHTML=q[1]});
@@ -204,7 +204,7 @@ bezVrata();if(cist(location.href)!==cist(a.href))history.replaceState(null,'',ci
  if(!mir)acts.forEach(function(A){A.ts=undefined;A.layout()});
  w.scrollTo(0,Math.round(gde()));Y=-1;
  /* where the longer text of a language needs more room, the old picture melts into the new one and the words that stay glide to their place */
- sl.forEach(function(q){var A=q[0],c=q[1],g=q[2],h=A.g;if(Math.abs(g.s-h.s)<.001&&Math.abs(g.y-h.y)<1||!c.animate)return;c.setAttribute('aria-hidden','true');A.stage.insertBefore(c,(A.vid||A.cv).nextSibling);c.animate({opacity:[1,0]},{duration:320,easing:'ease-out'}).onfinish=function(){c.remove()};var l=$('.vode',A.el);if(l)l.animate({opacity:[0,1]},{duration:320})});
+ sl.forEach(function(q){var A=q[0],c=q[1],g=q[2],h=A.g;if(Math.abs(g.s-h.s)<.001&&Math.abs(g.y-h.y)<1||!c.animate)return;c.className='kop';c.setAttribute('aria-hidden','true');A.stage.insertBefore(c,(A.vid||A.cv).nextSibling);c.animate({opacity:[1,0]},{duration:320,easing:'ease-out'}).onfinish=function(){c.remove()};var l=$('.vode',A.el);if(l)l.animate({opacity:[0,1]},{duration:320})});
  st.forEach(function(q){var y=q[1]-q[0].getBoundingClientRect().top;if(Math.abs(y)>1&&q[0].animate)q[0].animate({translate:['0 '+y+'px','0 0']},{duration:320,easing:'cubic-bezier(.22,.8,.3,1)'})});
  $$('.jz').forEach(function(e){e.classList.remove('jz');e.classList.add('ju')});clearTimeout(jDoc.t);jDoc.t=setTimeout(function(){$$('.ju').forEach(function(e){e.classList.remove('ju')})},420);kick()}
 function jezik(a){var br=++jBr,idi=function(){location.href=a.href},rok=setTimeout(idi,4000);zast.forEach(function(z){if(z===a)z.setAttribute('aria-current','page');else z.removeAttribute('aria-current')});
